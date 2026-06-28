@@ -56,8 +56,8 @@ def retrieve_chunks(
 
     query_embedding = _embed_query(section_query)
 
-    where_clauses = ["metadata ->> 'player_name' = %s"]
-    params: list[object] = [query_embedding, player_name]
+    where_clauses = ["LOWER(metadata ->> 'player_name') = LOWER(%s)"]
+    params: list[object] = [query_embedding, player_name.strip()]
 
     if source_filter:
         where_clauses.append("metadata ->> 'source_filename' = ANY(%s)")
